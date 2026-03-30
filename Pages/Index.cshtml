@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "My To-Do List";
+}
+
+<div style="max-width:500px; margin:50px auto; font-family:sans-serif;">
+    <h2>📝 My To-Do List</h2>
+
+    <!-- Add new task form -->
+    <form method="post">
+        <input type="text"
+               name="TaskName"
+               placeholder="Enter a task..."
+               required
+               style="width:70%; padding:8px; font-size:14px;"/>
+        <button type="submit"
+                style="padding:8px 16px; background:#4CAF50;
+                       color:white; border:none; cursor:pointer;
+                       font-size:14px;">
+            Add
+        </button>
+    </form>
+
+    <hr/>
+
+    <!-- Show tasks -->
+    <ul style="list-style:none; padding:0;">
+        @foreach (var task in Model.Tasks)
+        {
+            <li style="padding:10px; margin:6px 0;
+                       background:#f0f0f0; border-radius:6px;
+                       font-size:15px;">
+                ✅ @task
+            </li>
+        }
+    </ul>
+
+    @if (Model.Tasks.Count == 0)
+    {
+        <p style="color:gray;">No tasks yet. Add one above!</p>
+    }
+</div>

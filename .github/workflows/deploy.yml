@@ -1,0 +1,35 @@
+name: TodoApp CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-upload:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Restore Dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Publish
+        run: dotnet publish --configuration Release --no-build --output ./publish
+
+      - name: Zip Published Output
+        run: Compress-Archive -Path "./publish/*" -DestinationPath "./TodoApp-release.zip" -Force
+        shell: powershell
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TodoApp-${{ github.run_number }}
+          path: TodoApp-release.zip
+          retention-days: 30
